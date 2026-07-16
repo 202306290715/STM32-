@@ -1,0 +1,63 @@
+# ============================================================
+# Keil MDK / ARM Compiler Build Artifacts
+# ============================================================
+*.o
+*.obj
+*.lst
+*.map
+*.axf
+*.elf
+*.hex
+*.bin
+*.crf
+*.d
+*.dep
+*.lnp
+*.iex
+*.htm
+*.build_log.htm
+*.bak
+*.ddl
+*.css
+*.FeedBack
+
+# Build output directories
+Objects/
+Listings/
+Out/
+Output/
+build/
+Debug/
+Release/
+RTE/
+
+# J-Link / ST-Link logs
+JLinkLog.txt
+*.jlink
+
+# ============================================================
+# Keil uVision User-Specific Files (keep .uvprojx project file)
+# ============================================================
+*.uvguix.*
+*.uvoptx
+
+# ============================================================
+# Claude AI Assistant (local only)
+# ============================================================
+.claude/
+
+# ============================================================
+# OS Files
+# ============================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ============================================================
+# Editor / IDE
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
