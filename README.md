@@ -2,11 +2,6 @@
 
 > 基于 STM32F103C8 的嵌入式物联网灌溉控制器
 
-[![MCU](https://img.shields.io/badge/MCU-STM32F103C8-blue)](https://www.st.com)
-[![IDE](https://img.shields.io/badge/IDE-Keil%20MDK%20V5-green)](https://www.keil.com)
-[![SDK](https://img.shields.io/badge/SDK-SPL%20V3.5.0-orange)](https://www.st.com)
-[![Language](https://img.shields.io/badge/Language-C-lightgrey)]()
-
 ---
 
 项目简介
@@ -58,7 +53,8 @@
 
 > - 硬件实物连接图
 
-![Uploading 空气温湿与光照.jpg…]()
+<img width="4032" height="3024" alt="空气温湿与光照" src="https://github.com/user-attachments/assets/949896d6-8f16-4498-9daa-b2c62785bd8f" />
+
 
 
 | 页面 | 内容 |
