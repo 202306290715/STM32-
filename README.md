@@ -1,6 +1,6 @@
-# 🌾 田间智能节水灌溉系统 (Smart Field Irrigation System)
+田间智能节水灌溉系统
 
-> 基于 STM32F103C8 的嵌入式物联网灌溉控制器 —— 毕业设计 / 简历作品
+> 基于 STM32F103C8 的嵌入式物联网灌溉控制器
 
 [![MCU](https://img.shields.io/badge/MCU-STM32F103C8-blue)](https://www.st.com)
 [![IDE](https://img.shields.io/badge/IDE-Keil%20MDK%20V5-green)](https://www.keil.com)
@@ -9,9 +9,9 @@
 
 ---
 
-## 📖 项目简介 / Project Overview
+项目简介
 
-本项目设计并实现了一套**田间智能节水灌溉系统**，以 STM32F103C8T6 为核心控制器，集成多种环境传感器（空气温湿度、土壤温湿度、光照强度），通过 0.96" OLED 显示屏实现本地人机交互，支持**手动/自动**双模式灌溉控制，并具备阈值掉电存储功能。
+本项目设计并实现了一套田间智能节水灌溉系统，以 STM32F103C8T6 为核心控制器，集成多种环境传感器（空气温湿度、土壤温湿度、光照强度），通过 0.96" OLED 显示屏实现本地人机交互，支持**手动/自动**双模式灌溉控制，并具备阈值掉电存储功能。
 
 系统适用于温室大棚、农田灌溉等场景，通过实时监测环境参数，自动控制供水泵与排水泵的启停，实现**精准灌溉、节约用水**的目标。
 
@@ -19,10 +19,7 @@
 
 ---
 
-## ✨ 功能特性 / Features
-
-| 功能 | 描述 |
-|------|------|
+ 功能特性
 | 🌡️ **环境监测** | DHT11 采集空气温湿度，DS18B20 采集土壤温度，YL-69 采集土壤湿度，LDR 采集光照强度 |
 | 📺 **OLED 显示** | 4 页菜单：欢迎页 → 空气参数 → 土壤参数&水泵状态 → 阈值设置，按键翻页 |
 | 🎮 **双模式控制** | **手动模式**：按键直接控制水泵；**自动模式**：根据阈值自动启停水泵和风扇 |
@@ -35,11 +32,8 @@
 
 ---
 
-## 🧱 硬件组成 / Hardware
-
-| 模块 | 型号 | 接口 |
-|------|------|------|
-| 主控 MCU | STM32F103C8T6 (Cortex-M3, 72MHz) | — |
+ 硬件组成
+| 主控 MCU | STM32F103C8T6 (Cortex-M3, 72MHz) |
 | 空气温湿度 | DHT11 数字传感器 | GPIO PA0 |
 | 土壤温度 | DS18B20 单总线数字传感器 | GPIO PA1 |
 | 土壤湿度 | YL-69 模拟量输出 | ADC1 CH1 (PA1) |
@@ -53,94 +47,19 @@
 | 调试串口 | USART1 (115200 baud) | PA9(TX)/PA10(RX) |
 | WiFi 接口 | USART2 (9600 baud) | PA2(TX)/PA3(RX) |
 
----
+按键操作说明
 
-## 🏗️ 软件架构 / Software Architecture
-
-```
-Start/          CMSIS + 启动文件 (core_cm3, system_stm32f10x, 中断向量表)
-Library/        STM32 SPL V3.5.0 标准外设驱动 (gpio, usart, tim, adc, i2c, spi…)
-System/         MCU 级抽象层 —— Delay, ADCX, Flash R/W, IWDG, TIM2/3, Usart
-Hardware/       设备驱动层 —— DHT11, DS18B20, YL-69, LDR, OLED, Relay, Buzzer, LED, Key
-User/           应用层入口 (main.c) + 中断服务 (stm32f10x_it.c)
-```
-
-### 数据流
-
-```
-传感器扫描 (SensorScan)
-    │
-    ├── DHT11  →  空气温湿度
-    ├── DS18B20 → 土壤温度
-    ├── YL-69 (ADC) → 土壤湿度
-    └── LDR (ADC) → 光照强度
-            │
-            ▼
-      OLED 显示 (4页菜单)
-      TIM2 自动控制逻辑 (mode=1 时阈值触发继电器/蜂鸣器/LED)
-```
-
-### 定时器资源
-
-| 定时器 | 周期 | 用途 |
-|--------|------|------|
-| TIM2 | 2ms | 按键扫描 + 自动控制逻辑 |
-| TIM3 | 1ms | 系统滴答时钟 |
-| IWDG | 10s | 独立看门狗 |
-
-### Flash 阈值存储 (0x0801F000)
-
-| 偏移 | 字段 | 默认值 |
-|------|------|--------|
-| +0 | 供水阈值 | 30 |
-| +2 | 排水阈值 | 70 |
-
----
-
-## 🔧 构建与烧录 / Build & Flash
-
-### 环境要求
-
-- **IDE**: Keil MDK uVision V5
-- **编译器**: ARMCC V5.06 (ARM Compiler 5)
-- **SDK**: STM32F10x Standard Peripheral Library V3.5.0
-- **烧录器**: ST-Link
-
-### 编译步骤
-
-1. 打开 `Project.uvprojx`
-2. 确认编译选项：预定义宏 `USE_STDPERIPH_DRIVER`，包含路径包含 `Start;User;Library;Hardware;System`
-3. 点击 **Build (F7)** 编译
-4. 编译产物在 `Objects/` 目录
-5. 点击 **Download (F8)** 烧录到芯片
-
-### 清理编译产物
-
-```bash
-.\keilkill.bat
-```
-
----
-
-## 🎮 按键操作说明
-
-| 按键 | 功能 |
-|------|------|
 | **KEY1** | 翻页 / 设置项选择 |
 | **KEY2** | 翻页 / 退出设置（保存阈值到Flash） |
 | **KEY3** | 设置页数值+ / 手动模式切换水泵 |
 | **KEY4** | 设置页数值- / 手动模式切换水泵 |
 
----
+ 效果展示 
 
-## 📸 效果展示 / Screenshots
-
-> 📷 建议在此处添加以下照片（放入 `docs/images/` 目录）：
->
 > - 硬件实物连接图
-> - OLED 四页菜单显示效果
-> - 传感器模块特写
-> - 系统整体工作照
+
+![Uploading 空气温湿与光照.jpg…]()
+
 
 | 页面 | 内容 |
 |------|------|
@@ -151,7 +70,7 @@ User/           应用层入口 (main.c) + 中断服务 (stm32f10x_it.c)
 
 ---
 
-## 📂 项目结构
+ 项目结构
 
 ```
 Project/
